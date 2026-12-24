@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChatLab · Explore local AI models on Mac</title>
+  <meta name="description" content="Inspect token probabilities, compare alternate replies, and explore how a language model generates text on your Mac.">
+  <link rel="icon" href="chatlab-icon.webp">
+  <link rel="canonical" href="https://jss367.github.io/chatlab/">
+  <meta property="og:title" content="ChatLab · Explore local AI models on Mac">
+  <meta property="og:image" content="https://jss367.github.io/chatlab/chatlab.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="chatlab-icon.webp" width="40" height="40" alt="">ChatLab</a>
+    <nav aria-label="Resources">
+      <a href="#setup">Get started</a>
+      <a href="https://github.com/jss367/chatlab">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">See the words your model <em>almost chose.</em></h1>
+      <p>Run a language model on your Mac. Click any token to see the alternatives, then pick one to take the reply in a new direction.</p>
+      <a class="download" href="https://github.com/jss367/chatlab/releases/download/v0.45.0/ChatLab-macos-arm64.zip">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        Download for Mac
+      </a>
+      <p class="version">Apple silicon · <a href="https://github.com/jss367/chatlab/releases/tag/v0.45.0">v0.45.0</a> · 433 MB ZIP</p>
+    </section>
+    <section class="example" aria-labelledby="sample">
+      <div class="reply">
+        <h2 id="sample">Simulated reply</h2>
+        <p aria-live="polite" aria-atomic="true">A hummingbird hovered beside the <mark>red</mark> flower.</p>
+        <span id="hint">The six most likely colors are shown with their raw model probabilities.</span>
+      </div>
+      <fieldset>
+        <legend>Token probabilities</legend>
+        <label><input type="radio" name="token" value="red" checked><span>red</span><meter min="0" max="100" value="43.3082"></meter>43.3%</label>
+        <label><input type="radio" name="token" value="pink"><span>pink</span><meter min="0" max="100" value="23.7680"></meter>23.8%</label>
+        <label><input type="radio" name="token" value="scarlet"><span>scarlet</span><meter min="0" max="100" value="14.7073"></meter>14.7%</label>
+        <label><input type="radio" name="token" value="blue"><span>blue</span><meter min="0" max="100" value="9.0100"></meter>9.0%</label>
+        <label><input type="radio" name="token" value="yellow"><span>yellow</span><meter min="0" max="100" value="5.6313"></meter>5.6%</label>
+        <label><input type="radio" name="token" value="green"><span>green</span><meter min="0" max="100" value="3.4846"></meter>3.5%</label>
+      </fieldset>
+    </section>
+    <section id="setup">
+      <div>
+        <h2>Inspect your first reply</h2>
+        <ol>
+          <li>Unzip the download and move ChatLab to Applications.</li>
+          <li>Open <strong>Models</strong>. Check the memory and disk requirements, then download and load a model.</li>
+          <li>Ask a question and open <strong>Token view</strong>. Click a token to see what else the model considered.</li>
+          <li>Choose an alternative to <a href="https://github.com/jss367/chatlab#branching-from-a-token">branch the conversation</a> and compare the two replies.</li>
+        </ol>
+      </div>
+      <a class="screenshot" href="chatlab.webp">
+        <img src="chatlab.webp" width="1788" height="1090" loading="lazy" alt="ChatLab’s Token view showing the probability of red and other possible words in the simulated hummingbird reply.">
+        Enlarge the screenshot
+      </a>
+    </section>
+  </main>
+  <footer>
+    <a href="https://juliussimonelli.com/">Julius Simonelli</a>
+    <a href="https://github.com/jss367/chatlab/releases">All releases</a>
+    <a href="https://github.com/jss367/chatlab/issues">Report an issue</a>
+  </footer>
+  <script>
+    const choices = document.querySelector('fieldset');
+    const word = document.querySelector('mark');
+    const syncWord = () => { word.textContent = choices.querySelector(':checked').value; };
+    choices.addEventListener('change', syncWord);
+    window.addEventListener('pageshow', syncWord);
+    document.querySelector('#hint').textContent = 'Choose another token to change the highlighted word in this example.';
+    choices.classList.add('interactive');
+  </script>
+</body>
+</html>
