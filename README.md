@@ -1,5 +1,7 @@
 # ChatLab
 
+[Download ChatLab for Mac and get started](https://jss367.github.io/chatlab/)
+
 A local interface for models that shows what happened under the hood while they
 worked. For a language model that means every token, generated or not: tokens
 are colored by whichever measurement you pick, and clicking one shows its
